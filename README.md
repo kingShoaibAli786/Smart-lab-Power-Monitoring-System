@@ -2,13 +2,6 @@
 
 A **Parallel and Distributed Computing (PDC)** project that monitors the power use of many lab computers at the same time, processes the readings in parallel, shows them on a live dashboard, and saves energy by detecting idle machines.
 
-## Group Members
-
-- Shoaib Ali
-- Adeel Mustafa
-- Ahsan Ali
-- Mumtaz Ali
-
 ## Problem
 
 Computer labs have dozens of PCs that are often left on and idle. Electricity is wasted, nobody can see per-machine usage, and manual checking does not scale or give real-time data.
