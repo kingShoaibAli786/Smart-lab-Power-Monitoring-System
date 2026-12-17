@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Computer Lab Power Monitor</title>
+<meta name="claude:search" content="A simulated power monitoring dashboard for a school computer lab. It shows each workstation as active, idle or off with live wattage, total load against a limit, a live chart, energy cost and alerts. Similar to a smart building energy dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Smart Computer Lab Power Monitor</h1>
+      <p class="sub">Lab 3 · 24 workstations · live simulation, 1 second = 1 lab minute</p>
+    </div>
+    <div class="actions">
+      <button id="btnPause">Pause</button>
+      <button id="btnIdle" class="primary">Shut down idle PCs</button>
+      <button id="btnAllOn">Power all on</button>
+      <button id="btnAllOff" class="danger">Power all off</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert">Load is above the limit. Shut down idle PCs or raise the limit.</div>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat" id="sLoad"><b>0 kW</b><span>Current load</span></div>
+    <div class="stat"><b id="sRun">0 / 24</b><span>PCs on</span></div>
+    <div class="stat"><b id="sIdle">0</b><span>Idle PCs wasting power</span></div>
+    <div class="stat"><b id="sKwh">0.00</b><span>Energy used (kWh)</span></div>
+    <div class="stat"><b id="sCost">0.00</b><span id="curLbl">Cost (PKR)</span></div>
+    <div class="stat"><b id="sSaved">0.00</b><span>Saved by auto-shutdown (kWh)</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Total load, last 60 minutes</h2>
+      <canvas id="chart" role="img" aria-label="Line chart of total lab power in kilowatts"></canvas>
+    </section>
+    <section class="panel settings">
+      <h2>Settings</h2>
+      <label>Load limit (kW) <input id="inLimit" type="number" min="0.5" max="6" step="0.1" value="2.6"></label>
+      <label>Tariff (PKR per kWh) <input id="inRate" type="number" min="1" step="0.5" value="45"></label>
+      <label><span>Auto-shutdown after idle (min)</span> <input id="inIdle" type="number" min="1" max="60" value="10"></label>
+      <label><span>Enable auto-shutdown</span> <input id="chkAuto" type="checkbox" checked></label>
+      <label><span>Dark theme</span> <input id="chkDark" type="checkbox"></label>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Workstations</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter workstations">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="active" aria-pressed="false">Active</button>
+        <button data-f="idle" aria-pressed="false">Idle</button>
+        <button data-f="off" aria-pressed="false">Off</button>
+      </div>
+      <div class="lab" id="lab"></div>
+      <div class="legend">
+        <span><i style="background:var(--active)"></i>Active</span>
+        <span><i style="background:var(--idle)"></i>Idle</span>
+        <span><i style="background:var(--off)"></i>Off</span>
+        <span>Select a PC to switch it on or off.</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Event log</h2>
+      <ul class="log" id="log"></ul>
+    </section>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
